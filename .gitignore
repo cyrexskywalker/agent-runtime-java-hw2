@@ -1,0 +1,10 @@
+target/
+.agent/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+*.iml
+
+.tracker/

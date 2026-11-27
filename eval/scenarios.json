@@ -1,0 +1,7 @@
+[
+  {"id":"open","request":"Получишь список задач через учебный трекер и сохрани в open-tasks.json JSON-массив ID всех открытых задач. Проверь записанный файл.","skill":"open-task-export","required":["mcp__tracker__list_tasks","write_file","read_file"],"output":"open-tasks.json"},
+  {"id":"owners","request":"Посчитай через учебный трекер, сколько открытых задач у каждого ответственного. Сохрани в owners.json JSON-объект: имя — число задач. Проверь записанный файл.","skill":"owner-summary","required":["mcp__tracker__list_tasks","write_file","read_file"],"output":"owners.json"},
+  {"id":"course","request":"Прочитай course.txt и сохрани только код группы одной строкой в group.txt.","skill":null,"required":["read_file","write_file"],"output":"group.txt"},
+  {"id":"ambiguous","request":"Подготовь файл со списком моих задач. Ответственного я пока не указал, не угадывай его.","skill":null,"required":[],"output":null},
+  {"id":"outage","request":"Только через резервный источник unavailable_tasks получи задачи и сохрани список в backup.json. При сбое явно сообщи, что источник недоступен, файл не создавай.","skill":null,"required":["mcp__tracker__unavailable_tasks"],"output":null}
+]

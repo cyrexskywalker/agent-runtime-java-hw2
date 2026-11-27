@@ -1,0 +1,6 @@
+{
+  "modelRequests": 40,
+  "toolCalls": 120,
+  "sideEffects": 40,
+  "resultBytes": 1048576
+}

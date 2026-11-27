@@ -1,0 +1,104 @@
+{
+  "model_requests" : 9,
+  "errors" : 0,
+  "unique_skills" : 0,
+  "unique_tools" : 3,
+  "input_tokens" : {
+    "requests_with_usage" : 9,
+    "status" : "complete",
+    "total" : 8711
+  },
+  "output_tokens" : {
+    "requests_with_usage" : 9,
+    "status" : "complete",
+    "total" : 581
+  },
+  "skill_activations" : { },
+  "tools" : {
+    "mcp__tracker__list_tasks" : 1,
+    "write_file" : 1,
+    "read_file" : 4
+  },
+  "mcp_calls" : {
+    "tracker/list_tasks" : 1
+  },
+  "runs" : {
+    "04be6518-3414-4933-8247-edc622b88412" : {
+      "model_requests" : 4,
+      "errors" : 0,
+      "unique_skills" : 0,
+      "unique_tools" : 3,
+      "input_tokens" : {
+        "requests_with_usage" : 4,
+        "status" : "complete",
+        "total" : 3932
+      },
+      "output_tokens" : {
+        "requests_with_usage" : 4,
+        "status" : "complete",
+        "total" : 288
+      },
+      "skill_activations" : { },
+      "tools" : {
+        "mcp__tracker__list_tasks" : 1,
+        "write_file" : 1,
+        "read_file" : 1
+      },
+      "mcp_calls" : {
+        "tracker/list_tasks" : 1
+      }
+    },
+    "c73da735-e5f9-4fc7-aacc-ac33188d53cc" : {
+      "model_requests" : 2,
+      "errors" : 0,
+      "unique_skills" : 0,
+      "unique_tools" : 1,
+      "input_tokens" : {
+        "requests_with_usage" : 2,
+        "status" : "complete",
+        "total" : 1812
+      },
+      "output_tokens" : {
+        "requests_with_usage" : 2,
+        "status" : "complete",
+        "total" : 117
+      },
+      "skill_activations" : { },
+      "tools" : {
+        "read_file" : 1
+      },
+      "mcp_calls" : { }
+    },
+    "d6f5a35c-6f61-4ac7-81e5-ca947bd8da64" : {
+      "model_requests" : 3,
+      "errors" : 0,
+      "unique_skills" : 0,
+      "unique_tools" : 1,
+      "input_tokens" : {
+        "requests_with_usage" : 3,
+        "status" : "complete",
+        "total" : 2967
+      },
+      "output_tokens" : {
+        "requests_with_usage" : 3,
+        "status" : "complete",
+        "total" : 176
+      },
+      "skill_activations" : { },
+      "tools" : {
+        "read_file" : 2
+      },
+      "mcp_calls" : { }
+    }
+  },
+  "findings" : [ {
+    "run_id" : "d6f5a35c-6f61-4ac7-81e5-ca947bd8da64",
+    "type" : "same_content_read",
+    "count" : 2,
+    "detail" : "Один путь несколько раз вернул одинаковое содержимое. Проверочное чтение может быть уместно.",
+    "suggestion" : "Сверить цель повторов и использовать прошлый результат, если новая проверка не нужна.",
+    "event_ids" : [ "df591bb4-4025-4efb-9d4c-e84439e9ffd9", "6b262c0a-4117-444a-b132-3539e8afaf57" ]
+  } ],
+  "doctor_model_requests" : 0,
+  "limitation" : "Диагностика опирается на сохранённые события. Расход отдельных действий не оценивается."
+}

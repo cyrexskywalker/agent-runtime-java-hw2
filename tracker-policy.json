@@ -1,0 +1,16 @@
+{
+  "commands": {"allow": [], "deny": []},
+  "directories": {"allow": ["."], "deny": []},
+  "readOnlyFiles": ["course.txt"],
+  "bashTimeoutSeconds": 10,
+  "maxOutputBytes": 32768,
+  "marketAllowed": true,
+  "mcpServers": {
+    "tracker": {
+      "argv": ["python3", "-I", "-B", "tracker.py"],
+      "directory": "mcp",
+      "allow": ["list_tasks", "unavailable_tasks"],
+      "deny": ["restricted_tasks"]
+    }
+  }
+}

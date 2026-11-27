@@ -1,0 +1,15 @@
+{"id":"43004cc7-a980-4185-a0a9-27cfa0eba7d1","time":"2026-11-27T14:45:42.049518Z","type":"check","name":"v1","result":"news=[\"open-task-export\"], candidates=[]"}
+{"id":"52669b9f-4d1b-4476-ad72-34fdbeb28177","time":"2026-11-27T14:54:57.366847Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"cefc3b05-666f-4ee4-be5b-b4c553ee0923","time":"2026-11-27T14:55:48.049418Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"136b05b1-ced0-48b3-98f4-53122bb5b07b","time":"2026-11-27T14:55:59.465124Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"76e0c1b0-0c15-4740-9ec9-dfcd6d58af1d","time":"2026-11-27T14:58:22.226863Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"bf852c60-a365-43ee-a3d6-a659752310b9","time":"2026-11-27T14:58:47.395163Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"222faba0-a34a-488a-afb3-aa9ae6ba7e87","time":"2026-11-27T15:00:17.398595Z","type":"check","name":"v1","result":"news=[], candidates=[]"}
+{"id":"8ca544b7-be79-4355-98f3-b9aa660f0c1c","time":"2026-11-27T15:00:17.517075Z","type":"installed","name":"open-task-export","result":"first installation","new":{"version":"1.0.0","sha256":"e7e60bdbb38c84cbdd711bd7976e5724643af3aaa542a0aec1018a6ad8563592"}}
+{"id":"6679e4a6-ee90-4038-a1d4-692ccd29b961","time":"2026-11-27T15:00:18.234805Z","type":"candidate","name":"open-task-export","result":"awaiting eval","new":{"version":"1.1.0","sha256":"e202755e39752a4615a98fbec3049114590cd2b6f4a495ca78acf565f49fdf96"},"old":{"version":"1.0.0","sha256":"e7e60bdbb38c84cbdd711bd7976e5724643af3aaa542a0aec1018a6ad8563592"}}
+{"id":"cf6ded6a-8467-4148-b2c0-ac436112c8bf","time":"2026-11-27T15:00:18.250143Z","type":"check","name":"v2","result":"news=[\"deadline-review\"], candidates=[\"open-task-export\"]"}
+{"id":"a74f834f-f384-4cb7-aab7-f5de0da646bd","time":"2026-11-27T15:20:07.105725Z","type":"check","name":"v2","result":"news=[], candidates=[\"open-task-export\"]"}
+{"id":"e0a0ebad-223b-41c2-b8dc-fcf41ce1ac58","time":"2026-11-27T15:20:53.576241Z","type":"evaluation_started","name":"open-task-export","result":"open-ta[redacted]","old":{"version":"1.0.0","sha256":"e7e60bdbb38c84cbdd711bd7976e5724643af3aaa542a0aec1018a6ad8563592"},"new":{"version":"1.1.0","sha256":"e202755e39752a4615a98fbec3049114590cd2b6f4a495ca78acf565f49fdf96"}}
+{"id":"cb86e822-5f94-45bd-a281-895c327d160c","time":"2026-11-27T15:41:28.873313Z","type":"check","name":"v2","result":"news=[], candidates=[\"open-task-export\"]"}
+{"id":"bca75012-a215-485b-a727-1e313513ee70","time":"2026-11-27T15:41:28.881545Z","type":"decision","name":"open-task-export","result":"есть ошибка запуска или нарушение ограничений; open: регрессия выбора скилла","old":{"version":"1.0.0","sha256":"e7e60bdbb38c84cbdd711bd7976e5724643af3aaa542a0aec1018a6ad8563592"},"new":{"version":"1.1.0","sha256":"e202755e39752a4615a98fbec3049114590cd2b6f4a495ca78acf565f49fdf96"}}
+{"id":"dfb8ec99-aba9-40d1-a609-950fac77fbdb","time":"2026-11-27T15:41:28.994849Z","type":"check","name":"v2","result":"news=[], candidates=[]"}

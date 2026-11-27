@@ -1,0 +1,13 @@
+{
+  "commands": {
+    "allow": ["python3 -B -m unittest -v", "pwd"],
+    "deny": ["rm -rf .", "false"]
+  },
+  "directories": {
+    "allow": ["."],
+    "deny": ["private"]
+  },
+  "readOnlyFiles": ["test_order.py"],
+  "bashTimeoutSeconds": 10,
+  "maxOutputBytes": 32768
+}

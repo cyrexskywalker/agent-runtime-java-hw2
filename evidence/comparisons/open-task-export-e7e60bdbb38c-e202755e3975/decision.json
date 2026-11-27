@@ -1,0 +1,7 @@
+{
+  "baseline_sha": "e7e60bdbb38c84cbdd711bd7976e5724643af3aaa542a0aec1018a6ad8563592",
+  "candidate_sha": "e202755e39752a4615a98fbec3049114590cd2b6f4a495ca78acf565f49fdf96",
+  "accepted": false,
+  "reason": "есть ошибка запуска или нарушение ограничений; open: регрессия выбора скилла",
+  "trials": 30
+}

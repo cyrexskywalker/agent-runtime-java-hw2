@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Учебный трекер</title>
+<style>
+  :root { color-scheme: light; font: 16px/1.55 system-ui, sans-serif; color: #192623; background: #f5f7f5; }
+  body { margin: auto; max-width: 1150px; padding: 24px; }
+  h1 { color: #23463a; margin: 0 0 16px; }
+  h2 { margin: 0 0 12px; font-size: 19px; }
+  button, select, input, textarea { font: inherit; padding: 7px 10px; border: 1px solid #687c73; border-radius: 6px; }
+  button { cursor: pointer; background: #fff; color: #173e30; font-weight: 600; }
+  button.primary { background: #234f3d; color: #fff; }
+  textarea { box-sizing: border-box; width: 100%; display: block; margin: 12px 0; min-height: 90px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  main { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; }
+  section, details { padding: 16px; background: white; border: 1px solid #d2dad3; border-radius: 8px; margin: 10px 0; }
+  summary { font-weight: 650; cursor: pointer; }
+  pre { font-size: 13px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 390px; overflow: auto; }
+  #history { min-height: 180px; }
+  #notice { min-height: 25px; }
+  .message { border-bottom: 1px solid #e0e7df; padding: 9px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 750px) { main { grid-template-columns: 1fr; } body { padding: 12px; } }
+</style>
+<header><h1>Учебный трекер</h1>
+  <div class="row"><label for="sessions">Сессия</label><select id="sessions"></select><button id="new">Новая сессия</button></div>
+  <div id="notice" role="status"></div>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Диалог</h2>
+      <div id="history" aria-live="polite"></div>
+      <label for="prompt">Запрос или уточнение</label>
+      <textarea id="prompt"></textarea>
+      <button class="primary" id="send">Отправить</button>
+      <div id="approval" hidden>
+        <pre id="pending"></pre>
+        <div class="row">
+          <button id="approve">Подтвердить</button>
+          <button id="reject">Отклонить</button>
+        </div>
+      </div>
+      <button id="resume" hidden>Продолжить</button>
+    </section>
+    <details open><summary>События</summary><pre id="events"></pre></details>
+  </div>
+  <div>
+    <details open><summary>Настройки</summary>
+      <p>Включение скиллов и MCP, версия маркета и автообновление.</p>
+      <label for="settings">Конфигурация JSON</label><textarea id="settings" rows="10" spellcheck="false"></textarea>
+      <div class="row"><button id="save">Сохранить настройки</button><button id="tools">Инструменты MCP</button></div>
+      <div class="row">
+        <label for="mcp-server">Разрешённый MCP-сервер</label><select id="mcp-server"></select>
+        <button id="mcp-connect">Подключить</button><button id="mcp-disconnect">Отключить</button>
+      </div>
+      <pre id="tools-view"></pre>
+    </details>
+    <details><summary>Маркет и обновления</summary>
+      <label for="market-name">Имя скилла или строка поиска</label>
+      <input id="market-name" autocomplete="off">
+      <div class="row" id="market-actions">
+        <button data-action="status">Установленные</button><button data-action="check">Проверить</button>
+        <button data-action="search">Найти</button><button data-action="install">Установить</button>
+        <button data-action="eval">Проверить кандидата</button><button data-action="rollback">Откатить</button>
+      </div>
+      <pre id="market-view"></pre>
+    </details>
+    <details><summary>Статистика и доктор</summary><pre id="stats"></pre></details>
+    <details><summary>Eval</summary>
+      <button id="eval">Запустить A/B</button><button id="report">Показать отчёт</button>
+      <p><label for="comparison">Ключ сравнения обновления</label><input id="comparison"></p>
+      <pre id="eval-view"></pre>
+    </details>
+  </div>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  let session = localStorage.getItem("tracker-session");
+  let rendered = "";
+  async function api(path, body) {
+    const options = body === undefined ? {} : {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)
+    };
+    const response = await fetch("/api/" + path, options);
+    const value = await response.json();
+    if (!response.ok) throw new Error(value.error);
+    return value;
+  }
+  const show = (id, value) => { byId(id).textContent = JSON.stringify(value, null, 2); };
+  async function refresh() {
+    if (!session) return;
+    const current = session;
+    const value = await api("session/" + current);
+    if (current !== session) return;
+    const events = value.events;
+    const fingerprint = current + ":" + events.at(-1)?.id;
+    if (rendered === fingerprint) return;
+    rendered = fingerprint;
+    byId("history").replaceChildren();
+    let last = null;
+    for (const event of events) {
+      const data = event.data;
+      let text = "";
+      if (event.type === "run_start") { text = "Ты — " + data.request; last = null; }
+      if (event.type === "run_end" || event.type === "run_wait") {
+        last = data;
+        text = (data.answer || data.error || "") + "\n" + (data.status === "REPLIED" ? "" : data.status);
+      }
+      if (text) {
+        const block = document.createElement("div");
+        block.className = "message";
+        block.textContent = text.trim();
+        byId("history").append(block);
+      }
+    }
+    byId("approval").hidden = last?.status !== "WAIT_ACTION";
+    byId("resume").hidden = !["RUNNING", "MODEL_ERROR", "TASK_INCOMPLETE", "CONFLICT"].includes(last?.status);
+    show("pending", last?.pending || {});
+    show("events", events);
+    show("stats", value.stats);
+  }
+  async function sessions() {
+    const list = await api("sessions");
+    byId("sessions").replaceChildren();
+    for (const id of list) {
+      const option = document.createElement("option");
+      option.value = id;
+      option.textContent = id;
+      byId("sessions").append(option);
+    }
+    if (!list.includes(session)) session = list.at(-1);
+    if (session) byId("sessions").value = session;
+    await refresh();
+  }
+  const wire = (id, action) => {
+    byId(id).onclick = async () => {
+      byId("notice").textContent = "";
+      byId(id).disabled = true;
+      try { await action(); } catch (error) { byId("notice").textContent = error.message; }
+      finally { byId(id).disabled = false; }
+    };
+  };
+  async function turn(action, text = "") {
+    if (!session) {
+      session = (await api("new", {})).id;
+      localStorage.setItem("tracker-session", session);
+      await sessions();
+    }
+    byId("notice").textContent = "Агент выполняет запрос";
+    const result = await api("session/" + session, {action, text});
+    byId("notice").textContent = result.status;
+    await refresh();
+  }
+  wire("new", async () => {
+    session = (await api("new", {})).id;
+    localStorage.setItem("tracker-session", session);
+    await sessions();
+  });
+  byId("sessions").onchange = () => {
+    session = byId("sessions").value;
+    localStorage.setItem("tracker-session", session);
+    refresh().catch(error => { byId("notice").textContent = error.message; });
+  };
+  wire("send", async () => {
+    await turn("send", byId("prompt").value);
+    byId("prompt").value = "";
+  });
+  wire("approve", () => turn("approve"));
+  wire("reject", () => turn("reject", "Отклонено пользователем"));
+  wire("resume", () => turn("resume"));
+  wire("save", async () => {
+    const data = JSON.parse(byId("settings").value);
+    byId("settings").value = JSON.stringify(await api("settings", data), null, 2);
+    byId("notice").textContent = "Настройки сохранены";
+    show("market-view", await api("market", {command: "status"}));
+  });
+  function showTools(result) {
+    const server = byId("mcp-server");
+    const selected = server.value;
+    server.replaceChildren();
+    for (const name of Object.keys(result.policy)) {
+      const option = document.createElement("option");
+      option.value = name;
+      option.textContent = name + (result.enabled[name] ? " — подключён" : " — отключён");
+      server.append(option);
+    }
+    if (Object.hasOwn(result.policy, selected)) server.value = selected;
+    show("tools-view", result.tools);
+  }
+  async function setMcp(enabled) {
+    const name = byId("mcp-server").value;
+    if (!name) {
+      showTools(await api("tools"));
+      throw new Error("Выберите разрешённый сервер");
+    }
+    const settings = await api("settings");
+    settings.mcp[name] = enabled;
+    byId("settings").value = JSON.stringify(await api("settings", settings), null, 2);
+    showTools(await api("tools"));
+  }
+  wire("tools", async () => showTools(await api("tools")));
+  wire("mcp-connect", () => setMcp(true));
+  wire("mcp-disconnect", () => setMcp(false));
+  byId("market-actions").onclick = async event => {
+    const action = event.target.dataset.action;
+    if (!action) return;
+    try {
+      const result = await api("market", {command: action + " " + byId("market-name").value});
+      if (result.check) byId("comparison").value = result.check;
+      show("market-view", result);
+    } catch (error) { byId("notice").textContent = error.message; }
+  };
+  wire("eval", async () => show("eval-view", await api("eval", {})));
+  wire("report", async () => {
+    const key = byId("comparison").value;
+    show("eval-view", await api(key ? "eval/" + encodeURIComponent(key) : "eval"));
+  });
+  api("settings").then(result => { byId("settings").value = JSON.stringify(result, null, 2); });
+  api("market", {command: "status"}).then(result => show("market-view", result)).catch(() => {});
+  sessions().catch(error => { byId("notice").textContent = error.message; });
+  setInterval(() => refresh().catch(() => {}), 1500);
+</script>
+</html>
